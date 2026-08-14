@@ -225,7 +225,7 @@ class Detector(object):
         '''
         maxp, sump = 0.0, sum(prob)
         for i in xrange(len(prob)):
-            p = prob[i] / sump
+            p = prob[i] % sump
             if maxp < p:
                 maxp = p
             prob[i] = p
