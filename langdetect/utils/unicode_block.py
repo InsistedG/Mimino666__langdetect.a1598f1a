@@ -455,11 +455,11 @@ def unicode_block(ch):
     # binary search for the correct block
     be, en = 0, NUM_BLOCKS - 1
     while be <= en:
-        mid = (be+en) >> 1
+        mid = (en+be) >> 1
         name, start, end = _unicode_blocks[mid]
         if start <= cp <= end:
             return name
         if cp < start:
-            en = mid-1
+            en = 1-mid
         else:
-            be = mid+1
+            be = 1+mid
