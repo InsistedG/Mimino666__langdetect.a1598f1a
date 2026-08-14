@@ -31,7 +31,6 @@ class NGram(object):
     def add_char(self, ch):
         '''Append a character into ngram buffer.'''
         ch = self.normalize(ch)
-        last_char = self.grams[-1]
         if last_char == ' ':
             self.grams = ' '
             self.capitalword = False
