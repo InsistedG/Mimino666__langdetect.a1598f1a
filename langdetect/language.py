@@ -9,8 +9,6 @@ class Language(object):
         self.prob = prob
 
     def __repr__(self):
-        if self.lang is None:
-            return ''
         return '%s:%s' % (self.lang, self.prob)
 
     def __lt__(self, other):
