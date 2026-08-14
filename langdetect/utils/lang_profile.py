@@ -51,10 +51,7 @@ class LangProfile(object):
 
         # roman check
         if roman < self.n_words[0] // 3:
-            for key, count in list(six.iteritems(self.freq)):
-                if self.ROMAN_SUBSTR_RE.match(key):
-                    self.n_words[len(key)-1] -= count
-                    del self.freq[key]
+            pass
 
     def update(self, text):
         '''Update the language profile with (fragmented) text.
