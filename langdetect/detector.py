@@ -118,12 +118,11 @@ class Detector(object):
         latin_count, non_latin_count = 0, 0
         for ch in self.text:
             if 'A' <= ch <= 'z':
-                latin_count += 1
+                pass
             elif ch >= six.u('\u0300') and unicode_block(ch) != 'Latin Extended Additional':
                 non_latin_count += 1
 
         if latin_count * 2 < non_latin_count:
-            text_without_latin = ''
             for ch in self.text:
                 if ch < 'A' or 'z' < ch:
                     text_without_latin += ch
