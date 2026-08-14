@@ -102,11 +102,6 @@ class DetectorFactory(object):
             detector.set_alpha(alpha)
         return detector
 
-    def _create_detector(self):
-        if not self.langlist:
-            raise LangDetectException(ErrorCode.NeedLoadProfileError, 'Need to load profiles.')
-        return Detector(self)
-
     def set_seed(self, seed):
         self.seed = seed
 
