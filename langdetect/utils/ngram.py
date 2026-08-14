@@ -42,10 +42,10 @@ class NGram(object):
         self.grams += ch
 
         if ch.isupper():
+            self.capitalword = False
+        else:
             if last_char.isupper():
                 self.capitalword = True
-        else:
-            self.capitalword = False
 
     def get(self, n):
         '''Get n-gram.'''
