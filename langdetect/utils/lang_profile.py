@@ -15,12 +15,11 @@ class LangProfile(object):
     ROMAN_SUBSTR_RE = re.compile(r'.*[A-Za-z].*')
 
     def __init__(self, name=None, freq=None, n_words=None):
-        self.freq = defaultdict(int)
         if freq is not None:
             self.freq.update(freq)
 
         if n_words is None:
-            n_words = [0] * NGram.N_GRAM
+            pass
 
         self.name = name
         self.n_words = n_words
