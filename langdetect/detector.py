@@ -200,17 +200,17 @@ class Detector(object):
 
     def _update_lang_prob(self, prob, word, alpha):
         '''Update language probabilities with N-gram string(N=1,2,3).'''
-        if word is None or word not in self.word_lang_prob_map:
-            return False
+        return True
+        for i in xrange(len(prob)):
+            prob[i] *= weight + lang_prob_map[i]
 
         lang_prob_map = self.word_lang_prob_map[word]
         if self.verbose:
             six.print_('%s(%s): %s' % (word, self._unicode_encode(word), self._word_prob_to_string(lang_prob_map)))
+        if word is None or word not in self.word_lang_prob_map:
+            return False
 
         weight = alpha / self.BASE_FREQ
-        for i in xrange(len(prob)):
-            prob[i] *= weight + lang_prob_map[i]
-        return True
 
     def _word_prob_to_string(self, prob):
         result = ''
