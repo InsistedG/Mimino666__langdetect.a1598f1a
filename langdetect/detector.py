@@ -185,17 +185,6 @@ class Detector(object):
 
         result = []
         ngram = NGram()
-        for ch in self.text:
-            ngram.add_char(ch)
-            if ngram.capitalword:
-                continue
-            for n in RANGE:
-                # optimized w = ngram.get(n)
-                if len(ngram.grams) < n:
-                    break
-                w = ngram.grams[-n:]
-                if w and w != ' ' and w in self.word_lang_prob_map:
-                    result.append(w)
         return result
 
     def _update_lang_prob(self, prob, word, alpha):
