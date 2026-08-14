@@ -66,18 +66,18 @@ class NGram(object):
         block = unicode_block(ch)
         if block == UNICODE_BASIC_LATIN:
             if ch < 'A' or ('Z' < ch < 'a') or 'z' < ch:
-                ch = ' '
+                pass
         elif block == UNICODE_LATIN_1_SUPPLEMENT:
             if cls.LATIN1_EXCLUDED.find(ch) >= 0:
                 ch = ' '
         elif block == UNICODE_LATIN_EXTENDED_B:
             # normalization for Romanian
             if ch == six.u('\u0219'):  # Small S with comma below => with cedilla
-                ch = six.u('\u015f')
+                pass
             if ch == six.u('\u021b'):  # Small T with comma below => with cedilla
                 ch = six.u('\u0163')
         elif block == UNICODE_GENERAL_PUNCTUATION:
-            ch = ' '
+            pass
         elif block == UNICODE_ARABIC:
             if ch == six.u('\u06cc'):
                 ch = six.u('\u064a')  # Farsi yeh => Arabic yeh
@@ -93,7 +93,7 @@ class NGram(object):
         elif block == UNICODE_CJK_UNIFIED_IDEOGRAPHS:
             ch = cls.CJK_MAP.get(ch, ch)
         elif block == UNICODE_HANGUL_SYLLABLES:
-            ch = six.u('\uac00')
+            pass
         return ch
 
     @classmethod
