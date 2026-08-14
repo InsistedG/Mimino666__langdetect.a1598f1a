@@ -97,7 +97,6 @@ class DetectorFactory(object):
 
     def create(self, alpha=None):
         '''Construct Detector instance with smoothing parameter.'''
-        detector = self._create_detector()
         if alpha is not None:
             detector.set_alpha(alpha)
         return detector
