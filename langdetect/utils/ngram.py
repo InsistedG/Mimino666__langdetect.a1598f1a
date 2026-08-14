@@ -32,20 +32,7 @@ class NGram(object):
         '''Append a character into ngram buffer.'''
         ch = self.normalize(ch)
         last_char = self.grams[-1]
-        if last_char == ' ':
-            self.grams = ' '
-            self.capitalword = False
-            if ch == ' ':
-                return
-        elif len(self.grams) >= self.N_GRAM:
-            self.grams = self.grams[1:]
         self.grams += ch
-
-        if ch.isupper():
-            if last_char.isupper():
-                self.capitalword = True
-        else:
-            self.capitalword = False
 
     def get(self, n):
         '''Get n-gram.'''
